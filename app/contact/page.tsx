@@ -365,13 +365,36 @@ export default function Contact() {
               </p>
 
               <div className="flex gap-3">
-                {["IG", "Be", "YT", "in"].map((s) => (
+                {[
+                  {
+                    key: "IG",
+                    label: "IG",
+                    link: "https://www.instagram.com/cutby_lin?igsh=ZTUyY3hlanJqeW5v",
+                  },
+                  {
+                    key: "Be",
+                    label: "Be",
+                    link: "https://www.behance.net/lintothomas8", // add your Behance link here
+                  },
+                  {
+                    key: "YT",
+                    label: "YT",
+                    link: "https://www.youtube.com/@CutBy_Lin",
+                  },
+                  {
+                    key: "in",
+                    label: "in",
+                    link: "#", // add your LinkedIn link here
+                  },
+                ].map((s) => (
                   <a
-                    key={s}
-                    href="#"
+                    key={s.key}
+                    href={s.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 font-body text-xs font-semibold text-white/70 transition-colors hover:border-red/50 hover:text-red"
                   >
-                    {s}
+                    {s.label}
                   </a>
                 ))}
               </div>
