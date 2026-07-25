@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 const LINKS = [
-  { href: "#home", label: "HOME" },
-  { href: "#about", label: "ABOUT" },
-  { href: "#projects", label: "PROJECTS" },
-  { href: "#contact", label: "CONTACT" },
+  { href: "/", label: "HOME" },
+  { href: "about", label: "ABOUT" },
+  { href: "projects", label: "PROJECTS" },
+  { href: "contact", label: "CONTACT" },
 ];
 
 export default function Nav() {
@@ -32,7 +33,7 @@ export default function Nav() {
 
         <nav className="hidden items-center gap-9 font-body text-sm font-medium tracking-wide text-white/90 lg:flex">
           {LINKS.map((l, i) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               className={`relative pb-1 transition-colors hover:text-red ${
@@ -43,7 +44,7 @@ export default function Nav() {
               {i === 0 && (
                 <span className="absolute -bottom-0.5 left-0 h-[2px] w-full bg-red" />
               )}
-            </a>
+            </Link>
           ))}
         </nav>
 

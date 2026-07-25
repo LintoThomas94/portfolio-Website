@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Nav from "./components/Nav";
+import Footer from "./components/Footer";
 
 export const metadata: Metadata = {
   title: "Linto Visual Creation — Video Editor & Motion Designer",
@@ -28,7 +30,12 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-black text-white">
         <div className="grain" />
-        {children}
+
+        <Nav />
+
+        <main className="flex-1">{children}</main>
+
+        <Footer />
       </body>
     </html>
   );
