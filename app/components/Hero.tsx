@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Clapperboard, Wand2, PenTool, Cpu, ArrowRight } from "lucide-react";
 
 const ROLES = [
@@ -78,57 +79,32 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* right column — CSS-built editing-suite mockup */}
+        {/* right column — full photo visible, soft vignette instead of a hard-cropping mask */}
         <div className="relative">
-          <span className="pointer-events-none absolute -top-6 right-2 z-10 hidden -rotate-3 font-script text-3xl leading-tight text-red/90 sm:block sm:text-4xl">
-            Create
-            <br />
-            Edit
-            <br />
-            Inspire
-          </span>
-
-          <div className="relative mx-auto aspect-[4/3] w-full max-w-xl rounded-lg border border-line bg-panel p-3 shadow-[0_0_80px_-20px_rgba(232,34,44,0.35)]">
-            {/* screen */}
-            <div className="relative h-[68%] overflow-hidden rounded border border-line bg-black">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(232,34,44,0.35),transparent_60%)]" />
-              <div className="absolute inset-0 flex items-end justify-center">
-                <div className="mb-4 h-2/3 w-10 rounded-t-full bg-gradient-to-t from-black via-black/80 to-transparent" />
-              </div>
-              <div className="absolute left-3 top-3 flex gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-red" />
-                <span className="h-2 w-2 rounded-full bg-gold" />
-                <span className="h-2 w-2 rounded-full bg-white/40" />
-              </div>
-              <span className="absolute right-3 top-3 font-body text-[9px] tracking-widest text-white/40">
-                PREMIERE PRO
-              </span>
-            </div>
-
-            {/* timeline / tracks */}
-            <div className="mt-2 flex h-[22%] flex-col justify-center gap-1.5 rounded border border-line bg-black px-3">
-              {[0, 1, 2].map((row) => (
-                <div key={row} className="flex items-center gap-1">
-                  {Array.from({ length: 16 }).map((_, i) => (
-                    <span
-                      key={i}
-                      className={`h-2.5 flex-1 rounded-[1px] ${
-                        (i + row) % 5 === 0
-                          ? "bg-gold/70"
-                          : (i + row) % 3 === 0
-                          ? "bg-red/60"
-                          : "bg-panel-2"
-                      }`}
-                    />
-                  ))}
-                </div>
-              ))}
-            </div>
+          {/* ambient glow behind the photo */}
+          <div className="pointer-events-none absolute -inset-10 -z-10">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(232,34,44,0.25),transparent_65%)]" />
           </div>
 
-          {/* speaker accents */}
-          <span className="absolute -left-3 top-1/4 hidden h-24 w-6 rounded-sm border border-line bg-panel sm:block" />
-          <span className="absolute -right-3 top-1/4 hidden h-24 w-6 rounded-sm border border-line bg-panel sm:block" />
+          <div className="relative mx-auto aspect-[16/11] w-full">
+            <Image
+              src="/editor_photo.jpeg"
+              alt="Editor working on a color-graded cut in a red-lit studio"
+              fill
+              priority
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              className="object-contain"
+            />
+
+            {/* soft vignette — darkens edges without cropping or fading out any pixels */}
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 100% 100% at 50% 50%, transparent 68%, rgba(6,5,5,0.85) 100%)",
+              }}
+            />
+          </div>
         </div>
       </div>
     </section>
