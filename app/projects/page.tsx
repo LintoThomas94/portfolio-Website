@@ -25,7 +25,7 @@ const FILTERS = [
   "VIDEO EDITING",
   "MOTION GRAPHICS",
   "GRAPHIC DESIGN",
-  "VIDEOGRAPHY",
+  // "VIDEOGRAPHY",
 ];
 
 // ─────────────────────────────────────────────
