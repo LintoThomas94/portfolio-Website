@@ -78,6 +78,279 @@ body {
   background: var(--line);
 }
 
+/* ── Hero galaxy ── */
+.galaxy-nebula {
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 30%, rgba(232, 34, 44, 0.22), transparent 68%),
+    radial-gradient(ellipse 45% 40% at 38% 75%, rgba(212, 162, 60, 0.12), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 65% 18%, rgba(70, 30, 90, 0.14), transparent 72%),
+    radial-gradient(ellipse 90% 70% at 45% 45%, rgba(6, 5, 14, 0.35), transparent 80%);
+  animation: galaxy-drift 26s ease-in-out infinite alternate;
+}
+
+.galaxy-dust {
+  opacity: 0.7;
+  background-image:
+    radial-gradient(1px 1px at 8% 18%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 18% 62%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 33% 28%, rgba(255, 230, 190, 0.55), transparent),
+    radial-gradient(1px 1px at 47% 78%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 61% 14%, rgba(255, 200, 200, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 74% 54%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 86% 36%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 93% 72%, rgba(255, 230, 180, 0.4), transparent);
+  background-size: 180% 180%;
+  animation: galaxy-dust-shift 40s linear infinite;
+}
+
+.galaxy-star {
+  will-change: opacity, transform;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.galaxy-star--tiny {
+  opacity: 0.55;
+  box-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
+  animation-name: galaxy-twinkle-soft;
+}
+
+.galaxy-star--mid {
+  opacity: 0.75;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.7);
+  animation-name: galaxy-twinkle;
+}
+
+.galaxy-star--bright {
+  opacity: 0.9;
+  box-shadow:
+    0 0 4px currentColor,
+    0 0 10px rgba(255, 255, 255, 0.55);
+  animation-name: galaxy-twinkle-bright;
+}
+
+/* Shooting star: bright head + luminous trail (pure CSS) */
+.galaxy-shoot {
+  --shoot-angle: -30deg;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+  transform: rotate(var(--shoot-angle)) translate3d(0, 0, 0);
+  animation-name: galaxy-shoot;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
+}
+
+.galaxy-shoot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  width: 130px;
+  height: 2px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.75) 18%,
+    rgba(255, 255, 255, 0.2) 55%,
+    transparent 100%
+  );
+}
+
+.galaxy-shoot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 6px 2px rgba(255, 255, 255, 1),
+    0 0 16px 4px rgba(255, 255, 255, 0.55);
+}
+
+.galaxy-shoot--gold::before {
+  background: linear-gradient(
+    270deg,
+    rgba(255, 236, 180, 1) 0%,
+    rgba(212, 162, 60, 0.85) 22%,
+    rgba(212, 162, 60, 0.15) 60%,
+    transparent 100%
+  );
+}
+
+.galaxy-shoot--gold::after {
+  background: #fff6d6;
+  box-shadow:
+    0 0 6px 2px rgba(255, 230, 160, 1),
+    0 0 18px 5px rgba(212, 162, 60, 0.65);
+}
+
+.galaxy-shoot--red::before {
+  background: linear-gradient(
+    270deg,
+    rgba(255, 220, 220, 1) 0%,
+    rgba(232, 34, 44, 0.9) 24%,
+    rgba(232, 34, 44, 0.18) 62%,
+    transparent 100%
+  );
+}
+
+.galaxy-shoot--red::after {
+  background: #ffe8e8;
+  box-shadow:
+    0 0 6px 2px rgba(255, 200, 200, 1),
+    0 0 18px 5px rgba(232, 34, 44, 0.7);
+}
+
+/* Soft image ↔ galaxy blend */
+.hero-image-blend {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 12%,
+    rgba(0, 0, 0, 0.85) 28%,
+    #000 42%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 12%,
+    rgba(0, 0, 0, 0.85) 28%,
+    #000 42%
+  );
+}
+
+@media (max-width: 1023px) {
+  .hero-image-blend {
+    -webkit-mask-image: linear-gradient(
+      to top,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 18%,
+      rgba(0, 0, 0, 0.9) 40%,
+      #000 58%
+    );
+    mask-image: linear-gradient(
+      to top,
+      transparent 0%,
+      rgba(0, 0, 0, 0.45) 18%,
+      rgba(0, 0, 0, 0.9) 40%,
+      #000 58%
+    );
+  }
+}
+
+.hero-reveal {
+  animation: hero-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-reveal-delay-1 {
+  animation-delay: 0.12s;
+}
+
+.hero-reveal-delay-2 {
+  animation-delay: 0.24s;
+}
+
+.hero-reveal-delay-3 {
+  animation-delay: 0.36s;
+}
+
+@keyframes galaxy-twinkle-soft {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes galaxy-twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  70% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+}
+
+@keyframes galaxy-twinkle-bright {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+    filter: brightness(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+    filter: brightness(1.35);
+  }
+}
+
+@keyframes galaxy-shoot {
+  0%,
+  72% {
+    opacity: 0;
+    transform: rotate(var(--shoot-angle)) translate3d(0, 0, 0);
+  }
+  74% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+    transform: rotate(var(--shoot-angle)) translate3d(380px, 0, 0);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: rotate(var(--shoot-angle)) translate3d(520px, 0, 0);
+  }
+}
+
+@keyframes galaxy-drift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1.5%, 1.5%, 0);
+  }
+}
+
+@keyframes galaxy-dust-shift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 60px -40px;
+  }
+}
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
