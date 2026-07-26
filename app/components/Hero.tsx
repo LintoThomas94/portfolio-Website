@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Clapperboard,
   Wand2,
@@ -6,6 +8,8 @@ import {
   ArrowRight,
   Play,
 } from "lucide-react";
+import { useNavigationContext } from "../context/useCurrentNavigation";
+import Link from "next/link";
 
 const ROLES = [
   { icon: Clapperboard, label: "VIDEO EDITOR" },
@@ -15,6 +19,7 @@ const ROLES = [
 ];
 
 export default function Hero() {
+  const { currentLocationId, changeNavigationId } = useNavigationContext();
   return (
     <section
       id="home"
@@ -63,8 +68,9 @@ export default function Hero() {
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
-            <a
-              href="#projects"
+            <Link
+              onClick={() => changeNavigationId(2)}
+              href="projects"
               className="group flex items-center gap-2 bg-red px-7 py-3.5 font-body text-sm font-semibold tracking-wide text-white transition-colors hover:bg-red-deep"
             >
               VIEW PROJECTS
@@ -72,9 +78,10 @@ export default function Hero() {
                 size={16}
                 className="transition-transform group-hover:translate-x-1"
               />
-            </a>
-            <a
-              href="#contact"
+            </Link>
+            <Link
+              onClick={() => changeNavigationId(3)}
+              href="contact"
               className="group flex items-center gap-2 border border-gold/60 px-7 py-3.5 font-body text-sm font-semibold tracking-wide text-gold transition-colors hover:border-gold hover:bg-gold hover:text-black"
             >
               HIRE ME
@@ -82,7 +89,7 @@ export default function Hero() {
                 size={16}
                 className="transition-transform group-hover:translate-x-1"
               />
-            </a>
+            </Link>
           </div>
         </div>
 

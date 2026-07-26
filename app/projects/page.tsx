@@ -1,6 +1,18 @@
-// app/projects/page.tsx
+"use client";
+
+import { useMemo, useState } from "react";
 import Image from "next/image";
-import { Play, Clock, Users, Film, Clapperboard } from "lucide-react";
+import {
+  Play,
+  Clock,
+  Users,
+  Film,
+  Clapperboard,
+  ArrowLeft,
+  ArrowRight,
+  X,
+  ExternalLink,
+} from "lucide-react";
 
 const STATS = [
   { icon: Film, value: "25+", label: "PROJECTS COMPLETED" },
@@ -16,18 +28,48 @@ const FILTERS = [
   "VIDEOGRAPHY",
 ];
 
+// ─────────────────────────────────────────────
+// Video source for isVideo cards — plays inline on click.
+// Swap this one link and every video card updates.
+// ─────────────────────────────────────────────
+const VIDEO_URL = "https://youtu.be/yXM9-S4pS6M";
+
+function getYouTubeId(url: string): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname === "youtu.be") {
+      return parsed.pathname.slice(1);
+    }
+    if (parsed.hostname.includes("youtube.com")) {
+      if (parsed.pathname === "/watch") return parsed.searchParams.get("v");
+      if (parsed.pathname.startsWith("/embed/")) {
+        return parsed.pathname.split("/embed/")[1];
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+const VIDEO_ID = getYouTubeId(VIDEO_URL);
+
+// ─────────────────────────────────────────────
+// Drive link for image (isVideo: false) cards —
+// clicking the image opens this in a new tab.
+// Give each project its own `driveLink` instead
+// if they should point to different Drive files.
+// ─────────────────────────────────────────────
+const DRIVE_URL =
+  "https://drive.google.com/file/d/1FSbwkmtISpSRMcI9Zo7EYYx_QUuKhAaz/view?usp=sharing";
+
+// isVideo: true  → thumbnail plays the YouTube video inline on click
+// isVideo: false → thumbnail opens driveLink in a new tab on click
 const PROJECTS = [
   {
-    id: 1,
-    title: "CINEMATIC SHOWREEL 2025",
-    category: "VIDEO EDITING",
-    duration: "01:12",
-    description:
-      "A cinematic edit that brings together storytelling, transitions and emotions into a powerful visual experience.",
-    image: "/projects/showreel.jpg",
-  },
-  {
     id: 2,
+    isVideo: true,
     title: "REAL ESTATE PROMO",
     category: "VIDEOGRAPHY",
     duration: "00:59",
@@ -37,6 +79,7 @@ const PROJECTS = [
   },
   {
     id: 3,
+    isVideo: true,
     title: "RUBAS PERFUME – PRODUCT FILM",
     category: "VIDEOGRAPHY",
     duration: "00:45",
@@ -46,6 +89,7 @@ const PROJECTS = [
   },
   {
     id: 4,
+    isVideo: true,
     title: "HIDE OUT CAFE PROMO",
     category: "VIDEO EDITING",
     duration: "00:38",
@@ -55,6 +99,7 @@ const PROJECTS = [
   },
   {
     id: 5,
+    isVideo: true,
     title: "AI AUTOMATION EXPLAINER",
     category: "MOTION GRAPHICS",
     duration: "00:50",
@@ -64,15 +109,17 @@ const PROJECTS = [
   },
   {
     id: 6,
+    isVideo: false,
+    driveLink: DRIVE_URL,
     title: "TRAVEL FILM – MUNNAR",
     category: "VIDEOGRAPHY",
-    duration: "01:05",
     description:
       "A travel film capturing the beauty of Munnar – nature, people and moments.",
     image: "/projects/munnar.jpg",
   },
   {
     id: 7,
+    isVideo: true,
     title: "WATCH ADVERTISEMENT",
     category: "VIDEO EDITING",
     duration: "00:30",
@@ -82,25 +129,66 @@ const PROJECTS = [
   },
   {
     id: 8,
+    isVideo: false,
+    driveLink: DRIVE_URL,
     title: "SOCIAL MEDIA POST DESIGNS",
     category: "GRAPHIC DESIGN",
-    duration: null,
     description:
       "Creative social media designs for different brands and campaigns.",
     image: "/projects/social.jpg",
   },
   {
     id: 9,
+    isVideo: false,
+    driveLink: DRIVE_URL,
     title: "BRAND IDENTITY – CONSULT'END",
     category: "GRAPHIC DESIGN",
-    duration: null,
     description:
       "Complete brand identity design including logo, stationery and brand guidelines.",
     image: "/projects/brand.jpg",
   },
 ];
 
+const PAGE_SIZE = 6;
+
 export default function Projects() {
+  const [activeFilter, setActiveFilter] = useState("ALL");
+  const [page, setPage] = useState(1);
+  // Tracks which single video card currently has its video playing.
+  // Only one card plays at a time — starting another pauses the previous.
+  const [playingId, setPlayingId] = useState<number | null>(null);
+
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === "ALL") return PROJECTS;
+    return PROJECTS.filter((project) => project.category === activeFilter);
+  }, [activeFilter]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProjects.length / PAGE_SIZE),
+  );
+  const safePage = Math.min(page, totalPages);
+
+  const visibleProjects = filteredProjects.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE,
+  );
+
+  function handleFilterChange(filter: string) {
+    setActiveFilter(filter);
+    setPage(1);
+    setPlayingId(null);
+  }
+
+  function goToPage(next: number) {
+    const clamped = Math.min(Math.max(next, 1), totalPages);
+    setPage(clamped);
+    setPlayingId(null);
+    document
+      .getElementById("project-grid-top")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   return (
     <>
       {/* ═══════════════════════════════════════
@@ -183,14 +271,17 @@ export default function Projects() {
           FILTER TABS + PROJECT GRID
       ═══════════════════════════════════════ */}
       <section className="px-4 pb-24 sm:px-8">
-        <div className="mx-auto max-w-7xl">
+        <div id="project-grid-top" className="mx-auto max-w-7xl scroll-mt-28">
           {/* Filters */}
           <div className="mb-12 flex flex-wrap justify-center gap-3">
-            {FILTERS.map((filter, idx) => (
+            {FILTERS.map((filter) => (
               <button
                 key={filter}
+                type="button"
+                onClick={() => handleFilterChange(filter)}
+                aria-pressed={activeFilter === filter}
                 className={`rounded-full border px-5 py-2.5 font-body text-xs font-semibold tracking-wider transition-all ${
-                  idx === 0
+                  activeFilter === filter
                     ? "border-red bg-red/10 text-red"
                     : "border-white/15 text-white/70 hover:border-white/30 hover:text-white"
                 }`}
@@ -201,56 +292,166 @@ export default function Projects() {
           </div>
 
           {/* Project cards */}
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {PROJECTS.map((project) => (
-              <article
-                key={project.id}
-                className="group overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-all hover:border-red/40 hover:bg-white/[0.05]"
-              >
-                {/* Thumbnail */}
-                <div className="relative aspect-video overflow-hidden">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity group-hover:opacity-100">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-black/50 text-white backdrop-blur-sm">
-                      <Play size={18} fill="currentColor" />
-                    </div>
-                  </div>
-                  {project.duration && (
-                    <span className="absolute bottom-3 right-3 rounded bg-black/70 px-2 py-1 font-body text-[11px] tracking-wider text-white/90">
-                      {project.duration}
-                    </span>
-                  )}
-                </div>
+          {visibleProjects.length > 0 ? (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {visibleProjects.map((project) => {
+                const hasVideo = project.isVideo && !!VIDEO_ID;
+                const isPlaying = hasVideo && playingId === project.id;
 
-                {/* Content */}
-                <div className="p-5">
-                  <p className="mb-1.5 font-body text-[11px] font-semibold tracking-wider text-red">
-                    {project.category}
-                  </p>
-                  <h3 className="font-body text-base font-semibold tracking-wide text-white">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 line-clamp-2 font-body text-sm leading-relaxed text-white/60">
-                    {project.description}
-                  </p>
-                  <a
-                    href={`#project-${project.id}`}
-                    className="mt-4 inline-flex items-center gap-1.5 font-body text-sm font-semibold tracking-wide text-gold transition-colors hover:text-white"
+                return (
+                  <article
+                    key={project.id}
+                    className="group overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-all hover:border-red/40 hover:bg-white/[0.05]"
                   >
-                    VIEW PROJECT
-                    <span className="transition-transform group-hover:translate-x-1">
-                      →
-                    </span>
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
+                    {/* Thumbnail / inline video */}
+                    <div className="relative aspect-video overflow-hidden bg-black">
+                      {isPlaying ? (
+                        <>
+                          <iframe
+                            key={project.id}
+                            src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&controls=0&rel=0&modestbranding=1&showinfo=0&iv_load_policy=3&playsinline=1`}
+                            title={project.title}
+                            allow="autoplay; encrypted-media; picture-in-picture"
+                            className="absolute inset-0 h-full w-full"
+                            frameBorder={0}
+                          />
+                          {/* Close button — unmounting the iframe stops playback */}
+                          <button
+                            type="button"
+                            onClick={() => setPlayingId(null)}
+                            aria-label="Close video"
+                            className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white/90 backdrop-blur-sm transition-colors hover:border-red/50 hover:text-red"
+                          >
+                            <X size={16} />
+                          </button>
+                        </>
+                      ) : hasVideo ? (
+                        <button
+                          type="button"
+                          onClick={() => setPlayingId(project.id)}
+                          aria-label={`Play ${project.title}`}
+                          className="absolute inset-0 block w-full"
+                        >
+                          <Image
+                            src={project.image}
+                            alt={project.title}
+                            fill
+                            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity group-hover:opacity-100">
+                            <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-black/50 text-white backdrop-blur-sm transition-transform group-hover:scale-110">
+                              <Play size={18} fill="currentColor" />
+                            </span>
+                          </div>
+                          {project.duration && (
+                            <span className="absolute bottom-3 right-3 rounded bg-black/70 px-2 py-1 font-body text-[11px] tracking-wider text-white/90">
+                              {project.duration}
+                            </span>
+                          )}
+                        </button>
+                      ) : (
+                        <a
+                          href={project.driveLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${project.title} on Google Drive`}
+                          className="absolute inset-0 block"
+                        >
+                          <Image
+                            src={project.image}
+                            alt={project.title}
+                            fill
+                            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all group-hover:bg-black/20 group-hover:opacity-100">
+                            <span className="flex items-center gap-1.5 rounded-full border border-white/30 bg-black/50 px-4 py-2 font-body text-xs font-semibold tracking-wider text-white backdrop-blur-sm">
+                              <ExternalLink size={13} />
+                              VIEW ON DRIVE
+                            </span>
+                          </div>
+                        </a>
+                      )}
+                    </div>
+
+                    {/* Content */}
+                    <div className="p-5">
+                      <p className="mb-1.5 font-body text-[11px] font-semibold tracking-wider text-red">
+                        {project.category}
+                      </p>
+                      <h3 className="font-body text-base font-semibold tracking-wide text-white">
+                        {project.title}
+                      </h3>
+                      <p className="mt-2 line-clamp-2 font-body text-sm leading-relaxed text-white/60">
+                        {project.description}
+                      </p>
+                      {hasVideo ? (
+                        <span className="mt-4 inline-flex items-center gap-1.5 font-body text-sm font-semibold tracking-wide text-gold">
+                          <Play size={13} fill="currentColor" />
+                          WATCH INLINE
+                        </span>
+                      ) : (
+                        <a
+                          href={project.driveLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 inline-flex items-center gap-1.5 font-body text-sm font-semibold tracking-wide text-gold transition-colors hover:text-white"
+                        >
+                          <ExternalLink size={13} />
+                          VIEW ON DRIVE
+                          <span className="transition-transform group-hover:translate-x-1">
+                            →
+                          </span>
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="rounded-xl border border-white/10 bg-white/[0.02] py-20 text-center">
+              <p className="font-body text-sm tracking-wider text-white/50">
+                NO PROJECTS IN THIS CATEGORY YET.
+              </p>
+            </div>
+          )}
+
+          {/* Pagination — reuses the eyebrow/divider motif from the hero */}
+          {totalPages > 1 && (
+            <div className="mt-14 flex items-center justify-center gap-6">
+              <button
+                type="button"
+                onClick={() => goToPage(safePage - 1)}
+                disabled={safePage === 1}
+                aria-label="Previous page"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-red/40 hover:text-red disabled:pointer-events-none disabled:opacity-30"
+              >
+                <ArrowLeft size={16} />
+              </button>
+
+              <div className="flex items-center gap-3">
+                <span className="font-display text-lg tracking-wide text-white">
+                  {String(safePage).padStart(2, "0")}
+                </span>
+                <span className="h-px w-8 bg-gradient-to-r from-gold to-transparent" />
+                <span className="font-body text-xs tracking-wider text-white/40">
+                  OF {String(totalPages).padStart(2, "0")}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => goToPage(safePage + 1)}
+                disabled={safePage === totalPages}
+                aria-label="Next page"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-red/40 hover:text-red disabled:pointer-events-none disabled:opacity-30"
+              >
+                <ArrowRight size={16} />
+              </button>
+            </div>
+          )}
         </div>
       </section>
 

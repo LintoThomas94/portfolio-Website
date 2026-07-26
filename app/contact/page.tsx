@@ -173,7 +173,7 @@ export default function Contact() {
       </section>
 
       {/* ─── CONTACT INFO + FORM ─── */}
-      <section className="px-4 pb-16 sm:px-8">
+      <section id="about" className="px-4 pb-16 sm:px-8">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Contact Info */}
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
@@ -384,7 +384,7 @@ export default function Contact() {
                   {
                     key: "in",
                     label: "in",
-                    link: "#", // add your LinkedIn link here
+                    link: "https://www.linkedin.com/in/linto-thomas3180/", // add your LinkedIn link here
                   },
                 ].map((s) => (
                   <a

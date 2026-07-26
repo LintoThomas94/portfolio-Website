@@ -134,9 +134,6 @@ export default function About() {
               >
                 Linto Thomas
               </p>
-              <p className="mt-1 font-body text-xs tracking-[0.2em] text-white/50">
-                FOUNDER & CREATIVE DIRECTOR
-              </p>
             </div>
 
             <a
