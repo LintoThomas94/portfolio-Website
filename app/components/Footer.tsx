@@ -24,8 +24,9 @@ export default function Footer() {
             <span className="font-body text-xs font-semibold tracking-[0.3em] text-red">
               LET&apos;S WORK TOGETHER
             </span>
-            <h2 className="mt-2 max-w-xl font-display text-4xl leading-[0.95] tracking-wide sm:text-5xl">
-              GOT A STORY THAT NEEDS <span className="text-gold">VISUALS?</span>
+            <h2 className="mt-3 flex max-w-xl flex-col gap-[0.1em] font-display text-4xl font-normal uppercase leading-none tracking-[0.02em] sm:text-5xl">
+              <span className="text-white">GOT A STORY THAT NEEDS</span>
+              <span className="text-gold">VISUALS?</span>
             </h2>
           </div>
           <a

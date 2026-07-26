@@ -37,6 +37,25 @@
   box-sizing: border-box;
 }
 
+a,
+button,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+label[for],
+select,
+summary {
+  cursor: pointer;
+}
+
+a:disabled,
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -212,16 +231,16 @@ body {
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    rgba(0, 0, 0, 0.35) 12%,
-    rgba(0, 0, 0, 0.85) 28%,
-    #000 42%
+    rgba(0, 0, 0, 0.25) 8%,
+    rgba(0, 0, 0, 0.8) 22%,
+    #000 38%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    rgba(0, 0, 0, 0.35) 12%,
-    rgba(0, 0, 0, 0.85) 28%,
-    #000 42%
+    rgba(0, 0, 0, 0.25) 8%,
+    rgba(0, 0, 0, 0.8) 22%,
+    #000 38%
   );
 }
 
@@ -230,16 +249,53 @@ body {
     -webkit-mask-image: linear-gradient(
       to top,
       transparent 0%,
-      rgba(0, 0, 0, 0.45) 18%,
-      rgba(0, 0, 0, 0.9) 40%,
-      #000 58%
+      rgba(0, 0, 0, 0.4) 16%,
+      rgba(0, 0, 0, 0.88) 38%,
+      #000 55%
     );
     mask-image: linear-gradient(
       to top,
       transparent 0%,
-      rgba(0, 0, 0, 0.45) 18%,
-      rgba(0, 0, 0, 0.9) 40%,
-      #000 58%
+      rgba(0, 0, 0, 0.4) 16%,
+      rgba(0, 0, 0, 0.88) 38%,
+      #000 55%
+    );
+  }
+}
+
+/* About page photo blend */
+.about-image-blend {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.2) 10%,
+    rgba(0, 0, 0, 0.75) 28%,
+    #000 48%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.2) 10%,
+    rgba(0, 0, 0, 0.75) 28%,
+    #000 48%
+  );
+}
+
+@media (max-width: 1023px) {
+  .about-image-blend {
+    -webkit-mask-image: linear-gradient(
+      to top,
+      transparent 0%,
+      rgba(0, 0, 0, 0.35) 14%,
+      rgba(0, 0, 0, 0.85) 36%,
+      #000 55%
+    );
+    mask-image: linear-gradient(
+      to top,
+      transparent 0%,
+      rgba(0, 0, 0, 0.35) 14%,
+      rgba(0, 0, 0, 0.85) 36%,
+      #000 55%
     );
   }
 }

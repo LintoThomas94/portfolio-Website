@@ -13,11 +13,13 @@ import {
   X,
   ExternalLink,
 } from "lucide-react";
+import GalaxyField from "../components/GalaxyField";
+import CountUp from "../components/CountUp";
 
 const STATS = [
-  { icon: Film, value: "25+", label: "PROJECTS COMPLETED" },
-  { icon: Clock, value: "300+", label: "HOURS OF EDITING" },
-  { icon: Users, value: "100%", label: "CLIENT SATISFACTION" },
+  { icon: Film, end: 25, suffix: "+", label: "PROJECTS COMPLETED" },
+  { icon: Clock, end: 300, suffix: "+", label: "HOURS OF EDITING" },
+  { icon: Users, end: 100, suffix: "%", label: "CLIENT SATISFACTION" },
 ];
 
 const FILTERS = [
@@ -192,77 +194,61 @@ export default function Projects() {
   return (
     <>
       {/* ═══════════════════════════════════════
-          HERO – SELECTED PROJECTS
+          HERO – SELECTED PROJECTS (full width)
       ═══════════════════════════════════════ */}
-      <section className="relative overflow-hidden px-4 pb-16 pt-28 sm:px-8 lg:pb-24 lg:pt-32">
-        {/* ambient glow */}
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(232,34,44,0.12),transparent_55%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(212,162,60,0.06),transparent_55%)]" />
+      <section className="relative w-full min-h-[70svh] overflow-hidden bg-[#050308] lg:min-h-[78svh]">
+        <div className="pointer-events-none absolute inset-0 z-0">
+          <GalaxyField />
         </div>
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-black/50 via-transparent to-black/80" />
 
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-[0.95fr_1.1fr] lg:gap-8">
-          {/* Left content */}
-          <div className="relative z-10">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="font-body text-xs font-semibold tracking-[0.3em] text-red">
-                MY WORK
-              </span>
-              <span className="h-px w-12 bg-gradient-to-r from-gold to-transparent" />
-            </div>
+        <div className="relative z-10 flex min-h-[70svh] w-full flex-col justify-center px-4 py-20 sm:px-8 sm:py-24 lg:min-h-[78svh] lg:px-12 lg:py-28 xl:px-20">
+          <div className="hero-reveal mb-3 flex items-center gap-3">
+            <span className="font-body text-[10px] font-semibold tracking-[0.3em] text-red sm:text-xs">
+              MY WORK
+            </span>
+            <span className="h-px w-16 bg-gradient-to-r from-gold to-transparent sm:w-24" />
+          </div>
 
-            <h1 className="font-display text-5xl leading-[0.9] tracking-wide sm:text-6xl lg:text-[4.8rem]">
-              <span className="block text-white">SELECTED</span>
-              <span className="block text-red">PROJECTS.</span>
-            </h1>
+          <h1 className="hero-reveal hero-reveal-delay-1 flex w-full flex-col gap-[0.06em] font-display text-[clamp(3.25rem,11vw,8.5rem)] font-normal uppercase leading-none tracking-[0.02em]">
+            <span className="text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.16)]">
+              SELECTED
+            </span>
+            <span className="text-red drop-shadow-[0_0_28px_rgba(232,34,44,0.45)]">
+              PROJECTS.
+            </span>
+          </h1>
 
-            <p className="mt-6 max-w-md font-body text-base leading-relaxed text-white/70">
-              A showcase of my recent work in video editing, motion graphics,
-              graphic design and videography.
-            </p>
+          <p className="hero-reveal hero-reveal-delay-2 mt-5 max-w-xl font-body text-sm leading-relaxed text-white/75 sm:mt-6 sm:text-base">
+            A showcase of my recent work in video editing, motion graphics,
+            graphic design and videography.
+          </p>
 
-            {/* Stats */}
-            <div className="mt-10 flex flex-wrap gap-8 sm:gap-10">
-              {STATS.map((stat) => (
-                <div key={stat.label} className="flex items-center gap-3">
-                  <stat.icon className="text-red" size={18} strokeWidth={1.6} />
+          {/* Full-width animated stats */}
+          <div className="hero-reveal hero-reveal-delay-3 mt-10 grid w-full grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-3 sm:gap-5">
+            {STATS.map((stat) => (
+              <div
+                key={stat.label}
+                className="group relative overflow-hidden border border-white/10 bg-black/35 px-5 py-5 backdrop-blur-sm transition-colors hover:border-red/40 sm:px-6 sm:py-6"
+              >
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(232,34,44,0.16),transparent_60%)] opacity-70" />
+                <div className="relative flex items-start gap-3">
+                  <stat.icon
+                    className="mt-1 shrink-0 text-red"
+                    size={20}
+                    strokeWidth={1.6}
+                  />
                   <div>
-                    <p className="font-display text-2xl tracking-wide text-white">
-                      {stat.value}
+                    <p className="font-display text-3xl tracking-wide text-white sm:text-4xl lg:text-5xl">
+                      <CountUp end={stat.end} suffix={stat.suffix} />
                     </p>
-                    <p className="font-body text-[11px] tracking-wider text-white/50">
+                    <p className="mt-1 font-body text-[10px] tracking-[0.18em] text-white/50 sm:text-[11px]">
                       {stat.label}
                     </p>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right photo – larger & better framed like the desired image */}
-          <div className="relative">
-            <div className="pointer-events-none absolute -inset-12 -z-10">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(232,34,44,0.25),transparent_68%)]" />
-            </div>
-
-            <div className="relative aspect-[3/4] w-full overflow-hidden sm:aspect-[4/5] lg:aspect-[3/4]">
-              <Image
-                src="/linto-steps.jpeg"
-                alt="Linto Thomas"
-                fill
-                priority
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover object-[center_top]"
-              />
-              {/* softer vignette that keeps subject bright */}
-              <div
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 95% 90% at 50% 40%, transparent 48%, rgba(6,5,5,0.6) 100%)",
-                }}
-              />
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -270,8 +256,8 @@ export default function Projects() {
       {/* ═══════════════════════════════════════
           FILTER TABS + PROJECT GRID
       ═══════════════════════════════════════ */}
-      <section className="px-4 pb-24 sm:px-8">
-        <div id="project-grid-top" className="mx-auto max-w-7xl scroll-mt-28">
+      <section className="relative w-full px-4 pb-24 pt-4 sm:px-8 lg:px-12 xl:px-20">
+        <div id="project-grid-top" className="w-full scroll-mt-28">
           {/* Filters */}
           <div className="mb-12 flex flex-wrap justify-center gap-3">
             {FILTERS.map((filter) => (
@@ -280,9 +266,9 @@ export default function Projects() {
                 type="button"
                 onClick={() => handleFilterChange(filter)}
                 aria-pressed={activeFilter === filter}
-                className={`rounded-full border px-5 py-2.5 font-body text-xs font-semibold tracking-wider transition-all ${
+                className={`border px-5 py-2.5 font-body text-xs font-semibold tracking-wider transition-all ${
                   activeFilter === filter
-                    ? "border-red bg-red/10 text-red"
+                    ? "border-red bg-red/10 text-red shadow-[0_0_24px_-8px_rgba(232,34,44,0.7)]"
                     : "border-white/15 text-white/70 hover:border-white/30 hover:text-white"
                 }`}
               >
@@ -293,7 +279,7 @@ export default function Projects() {
 
           {/* Project cards */}
           {visibleProjects.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {visibleProjects.map((project) => {
                 const hasVideo = project.isVideo && !!VIDEO_ID;
                 const isPlaying = hasVideo && playingId === project.id;
@@ -301,7 +287,7 @@ export default function Projects() {
                 return (
                   <article
                     key={project.id}
-                    className="group overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] transition-all hover:border-red/40 hover:bg-white/[0.05]"
+                    className="group overflow-hidden border border-white/10 bg-white/[0.03] transition-all duration-300 hover:-translate-y-1 hover:border-red/40 hover:bg-white/[0.05] hover:shadow-[0_20px_40px_-24px_rgba(232,34,44,0.45)]"
                   >
                     {/* Thumbnail / inline video */}
                     <div className="relative aspect-video overflow-hidden bg-black">
@@ -459,11 +445,12 @@ export default function Projects() {
           BOTTOM CTA
       ═══════════════════════════════════════ */}
       <section className="relative overflow-hidden px-4 py-20 sm:px-8">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(232,34,44,0.15),transparent_65%)]" />
+        <div className="pointer-events-none absolute inset-0 -z-10 opacity-60">
+          <GalaxyField />
         </div>
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(232,34,44,0.12),transparent_65%)]" />
 
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="relative mx-auto max-w-3xl text-center">
           <div className="mb-5 flex justify-center">
             <Clapperboard className="text-red" size={28} strokeWidth={1.5} />
           </div>

@@ -97,79 +97,77 @@ export default function About() {
       {/* ═══════════════════════════════════════
           1. ABOUT ME HERO
       ═══════════════════════════════════════ */}
-      <section className="relative overflow-hidden px-4 pb-16 pt-28 sm:px-8 lg:pb-24 lg:pt-32">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(232,34,44,0.13),transparent_55%)]" />
+      <section className="relative w-full min-h-[70svh] overflow-hidden lg:min-h-[76svh]">
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-black">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(232,34,44,0.14),transparent_55%)]" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(212,162,60,0.07),transparent_55%)]" />
         </div>
 
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-[0.9fr_1.15fr] lg:gap-6">
-          {/* Left text */}
-          <div className="relative z-10">
-            <p className="mb-4 font-body text-xs font-semibold tracking-[0.3em] text-red">
-              ABOUT ME
-            </p>
+        {/* blended photo — right side desktop, full-bleed mobile */}
+        <div className="about-image-blend pointer-events-none absolute inset-0 z-0 lg:left-[38%] lg:right-0 lg:w-auto">
+          <Image
+            src="/linto.jpeg"
+            alt="Linto Thomas – Video Editor & Creative Director"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 62vw"
+            className="object-cover object-[62%_center] sm:object-[58%_center] lg:object-[48%_center]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-black/30 lg:to-black/20" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(6,5,5,0.45)_100%)]" />
+          <div className="pointer-events-none absolute -inset-10 bg-[radial-gradient(ellipse_at_center,rgba(232,34,44,0.18),transparent_65%)]" />
+        </div>
 
-            <h1 className="font-display text-5xl leading-[0.92] tracking-wide sm:text-6xl lg:text-[4.6rem]">
-              <span className="text-white">I&apos;M LINTO</span>{" "}
-              <span className="text-red">THOMAS</span>
-            </h1>
+        {/* readability veil */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-full bg-gradient-to-r from-black via-black/80 to-transparent lg:w-[55%]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 bg-gradient-to-t from-black to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-16 bg-gradient-to-b from-black/50 to-transparent lg:hidden" />
 
-            <p className="mt-5 font-body text-sm font-semibold tracking-wide text-gold">
-              VIDEO EDITOR | MOTION GRAPHICS DESIGNER
-              <br />
-              GRAPHIC DESIGNER | AI CONTENT CREATOR
-            </p>
-
-            <p className="mt-6 max-w-md font-body text-base leading-relaxed text-white/75">
-              I craft powerful visual stories that connect, inspire and deliver
-              results. With 1+ years of experience, I help brands and businesses
-              stand out with high-impact content.
-            </p>
-
-            <div className="mt-8">
-              <p
-                className="text-3xl italic tracking-wide text-gold"
-                style={{ fontFamily: "cursive, 'Brush Script MT', serif" }}
-              >
-                Linto Thomas
+        <div className="relative z-10 grid min-h-[70svh] w-full grid-cols-1 lg:min-h-[76svh] lg:grid-cols-2">
+          <div className="flex w-full items-center px-4 py-20 sm:px-8 sm:py-24 lg:px-10 xl:px-16 2xl:px-24">
+            <div className="w-full max-w-xl">
+              <p className="mb-3 font-body text-[10px] font-semibold tracking-[0.3em] text-red sm:mb-4 sm:text-xs">
+                ABOUT ME
               </p>
-            </div>
 
-            <a
-              href="/Linto_Thomas_CV.pdf"
-              download
-              className="mt-8 inline-flex items-center gap-2 border border-gold/60 px-6 py-3.5 font-body text-sm font-semibold tracking-wide text-gold transition-all hover:border-gold hover:bg-gold hover:text-black"
-            >
-              <Download size={16} />
-              DOWNLOAD CV
-            </a>
+              <h1 className="flex flex-col gap-[0.08em] font-display text-[clamp(2.6rem,7vw,4.8rem)] font-normal uppercase leading-none tracking-[0.02em]">
+                <span className="text-white">I&apos;M LINTO</span>
+                <span className="text-red">THOMAS</span>
+              </h1>
+
+              <p className="mt-4 font-body text-xs font-semibold tracking-wide text-gold sm:mt-5 sm:text-sm">
+                VIDEO EDITOR | MOTION GRAPHICS DESIGNER
+                <br />
+                GRAPHIC DESIGNER | AI CONTENT CREATOR
+              </p>
+
+              <p className="mt-5 max-w-md font-body text-sm leading-relaxed text-white/75 sm:mt-6 sm:text-base">
+                I craft powerful visual stories that connect, inspire and deliver
+                results. With 1+ years of experience, I help brands and businesses
+                stand out with high-impact content.
+              </p>
+
+              <div className="mt-6 sm:mt-8">
+                <p
+                  className="text-2xl italic tracking-wide text-gold sm:text-3xl"
+                  style={{ fontFamily: "cursive, 'Brush Script MT', serif" }}
+                >
+                  Linto Thomas
+                </p>
+              </div>
+
+              <a
+                href="/Linto_Thomas_CV.pdf"
+                download
+                className="mt-6 inline-flex items-center gap-2 border border-gold/60 bg-black/30 px-5 py-2.5 font-body text-xs font-semibold tracking-wide text-gold backdrop-blur-sm transition-all hover:border-gold hover:bg-gold hover:text-black sm:mt-8 sm:px-6 sm:py-3.5 sm:text-sm"
+              >
+                <Download size={16} />
+                DOWNLOAD CV
+              </a>
+            </div>
           </div>
 
-          {/* Right photo */}
-          <div className="relative">
-            <div className="pointer-events-none absolute -inset-8 -z-10 lg:-inset-12">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(232,34,44,0.28),transparent_68%)]" />
-            </div>
-
-            <div className="relative aspect-[5/4] w-full overflow-hidden sm:aspect-[16/11] lg:aspect-[5/4]">
-              <Image
-                src="/linto.jpeg"
-                alt="Linto Thomas – Video Editor & Creative Director"
-                fill
-                priority
-                sizes="(min-width: 1024px) 58vw, 100vw"
-                className="object-cover object-[68%_center]"
-              />
-              <div
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(ellipse 85% 90% at 65% 45%, transparent 45%, rgba(6,5,5,0.55) 100%)",
-                }}
-              />
-            </div>
-          </div>
+          <div className="hidden min-h-[76svh] lg:block" aria-hidden />
         </div>
       </section>
 
