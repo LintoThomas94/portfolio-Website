@@ -64,7 +64,7 @@ const VIDEO_ID = getYouTubeId(VIDEO_URL);
 // if they should point to different Drive files.
 // ─────────────────────────────────────────────
 const DRIVE_URL =
-  "https://drive.google.com/file/d/1FSbwkmtISpSRMcI9Zo7EYYx_QUuKhAaz/view?usp=sharing";
+  "https://drive.google.com/file/d/1y1gRUeaEsp2DotmKipGW0_plYaP1eI_Y/view?usp=sharing";
 
 // isVideo: true  → thumbnail plays the YouTube video inline on click
 // isVideo: false → thumbnail opens driveLink in a new tab on click
@@ -72,17 +72,17 @@ const PROJECTS = [
   {
     id: 2,
     isVideo: true,
-    title: "REAL ESTATE PROMO",
-    category: "VIDEOGRAPHY",
-    duration: "00:59",
+    title: "MOTION GRAPHICS REEL",
+    category: "VIDEOGRAPHY/MOTION GRAPHICS/VIDEO EDITING",
+    duration: "02:14",
     description:
-      "Shot and edited a property showcase video to highlight elegance, space and fine details.",
-    image: "/projects/realestate.jpg",
+      "A creative showcase of motion graphics, animation, visual effects, typography, transitions, compositing, and video editing. Created using After Effects, Premiere Pro, Blender, Photoshop, Illustrator, DaVinci Resolve, and AI-powered creative tools.",
+    image: "/Motion Graphics reel 1 Thubnail.jpeg",
   },
   {
     id: 3,
     isVideo: true,
-    title: "RUBAS PERFUME – PRODUCT FILM",
+    title: "MOTION GRAPHICS REEL",
     category: "VIDEOGRAPHY",
     duration: "00:45",
     description:
