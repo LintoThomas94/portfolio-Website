@@ -74,7 +74,7 @@ const PROJECTS = [
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1y1gRUeaEsp2DotmKipGW0_plYaP1eI_Y/view?usp=sharing",
     title: "MOTION GRAPHICS REEL",
-    category: "VIDEOGRAPHY/MOTION GRAPHICS/VIDEO EDITING",
+    category:"VIDEOGRAPHY/MOTION GRAPHICS/VIDEO EDITING",
     duration: "02:14",
     description:
       "A creative showcase of motion graphics, animation, visual effects, typography, transitions, compositing, and video editing. Created using After Effects, Premiere Pro, Blender, Photoshop, Illustrator, DaVinci Resolve, and AI-powered creative tools.",
@@ -82,14 +82,14 @@ const PROJECTS = [
   },
   {
     id: 3,
-    isVideo: true,
-    VIDEO_ID: "yXM9-S4pS6M",
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1kzqY4CtBcAzOi6-1xXGQM7QnTxtO9Era/view?usp=sharing",
     title: "MOTION GRAPHICS REEL",
-    category: "VIDEOGRAPHY",
-    duration: "00:45",
+    category:"VIDEOGRAPHY/MOTION GRAPHICS/VIDEO EDITING",
+    duration: "01:07",
     description:
-      "A product film crafted to create a premium feel and connect with the target audience.",
-    image: "/projects/perfume.jpg",
+      "A curated motion graphics reel showcasing my skills in video editing, animation, kinetic typography, visual effects, compositing, transitions, and creative storytelling. Every sequence was designed to demonstrate my approach to creating clean, engaging, and visually impactful content.",
+    image:"/Dropshipping Motion Graphics video.jpeg",
   },
   {
     id: 4,
