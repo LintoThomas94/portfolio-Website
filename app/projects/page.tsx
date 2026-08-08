@@ -89,7 +89,7 @@ const PROJECTS = [
     duration: "01:07",
     description:
       "A curated motion graphics reel showcasing my skills in video editing, animation, kinetic typography, visual effects, compositing, transitions, and creative storytelling. Every sequence was designed to demonstrate my approach to creating clean, engaging, and visually impactful content.",
-    image:"/public/Dropshipping Motion Graphics video.jpeg",
+    image:"/Dropshipping Motion Graphics video.jpeg",
   },
   {
     id: 4,
@@ -100,7 +100,7 @@ const PROJECTS = [
     duration: "01:07",
     description:
       "A curated motion graphics reel showcasing my skills in video editing, animation, kinetic typography, visual effects, compositing, transitions, and creative storytelling. Every sequence was designed to demonstrate my approach to creating clean, engaging, and visually impactful content.",
-    image:"/public/Dropshipping Motion Graphics video.jpeg",
+    image:"/Dropshipping Motion Graphics video.jpeg",
   },
   {
     id: 5,
