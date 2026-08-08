@@ -78,7 +78,7 @@ const PROJECTS = [
     duration: "02:14",
     description:
       "A creative showcase of motion graphics, animation, visual effects, typography, transitions, compositing, and video editing. Created using After Effects, Premiere Pro, Blender, Photoshop, Illustrator, DaVinci Resolve, and AI-powered creative tools.",
-    image: "/Motion Graphics reel 1 Thubnail.jpeg",
+    image:"/Motion Graphics 1 Thubnail.jpeg",
   },
   {
     id: 3,
