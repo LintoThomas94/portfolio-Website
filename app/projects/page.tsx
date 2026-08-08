@@ -71,8 +71,8 @@ const DRIVE_URL =
 const PROJECTS = [
   {
     id: 2,
-    isVideo: true,
-    VIDEO_ID: "yXM9-S4pS6M",
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1y1gRUeaEsp2DotmKipGW0_plYaP1eI_Y/view?usp=sharing",
     title: "MOTION GRAPHICS REEL",
     category: "VIDEOGRAPHY/MOTION GRAPHICS/VIDEO EDITING",
     duration: "02:14",
@@ -83,6 +83,7 @@ const PROJECTS = [
   {
     id: 3,
     isVideo: true,
+    VIDEO_ID: "yXM9-S4pS6M",
     title: "MOTION GRAPHICS REEL",
     category: "VIDEOGRAPHY",
     duration: "00:45",
