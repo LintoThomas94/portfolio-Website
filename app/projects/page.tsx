@@ -26,9 +26,12 @@ const FILTERS = [
   "ALL",
   "VIDEO EDITING",
   "MOTION GRAPHICS",
+  "AI VIDEO",
   "GRAPHIC DESIGN",
+  "BRANDING & LOGO",
+  "3D & PRODUCT",
   // "VIDEOGRAPHY",
-];
+]
 
 // ─────────────────────────────────────────────
 // Video source for isVideo cards — plays inline on click.
@@ -74,7 +77,7 @@ const PROJECTS = [
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1y1gRUeaEsp2DotmKipGW0_plYaP1eI_Y/view?usp=sharing",
     title: "MOTION GRAPHICS REEL",
-    category:"VIDEOGRAPHY/MOTION GRAPHICS/VIDEO EDITING",
+    category:"MOTION GRAPHICS",
     duration: "02:14",
     description:
       "A creative showcase of motion graphics, animation, visual effects, typography, transitions, compositing, and video editing. Created using After Effects, Premiere Pro, Blender, Photoshop, Illustrator, DaVinci Resolve, and AI-powered creative tools.",
@@ -85,7 +88,7 @@ const PROJECTS = [
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1kzqY4CtBcAzOi6-1xXGQM7QnTxtO9Era/view?usp=sharing",
     title: "MOTION GRAPHICS REEL",
-    category:"VIDEOGRAPHY/MOTION GRAPHICS/VIDEO EDITING",
+    category:"MOTION GRAPHICS",
     duration: "01:07",
     description:
       "A curated motion graphics reel showcasing my skills in video editing, animation, kinetic typography, visual effects, compositing, transitions, and creative storytelling. Every sequence was designed to demonstrate my approach to creating clean, engaging, and visually impactful content.",
@@ -94,23 +97,24 @@ const PROJECTS = [
   {
     id: 4,
     isVideo: false,
-    driveLink:"https://drive.google.com/file/d/1kzqY4CtBcAzOi6-1xXGQM7QnTxtO9Era/view?usp=sharing",
-    title: "MOTION GRAPHICS REEL",
-    category:"VIDEOGRAPHY/MOTION GRAPHICS/VIDEO EDITING",
-    duration: "01:07",
+    driveLink:"https://drive.google.com/file/d/1XuaT47hYKAIXw5YKXA7DM60UbKlLFADO/view?usp=sharing",
+    title: "SAAS ANIMATION",
+    category:"MOTION GRAPHICS",
+    duration: "00:24",
     description:
-      "A curated motion graphics reel showcasing my skills in video editing, animation, kinetic typography, visual effects, compositing, transitions, and creative storytelling. Every sequence was designed to demonstrate my approach to creating clean, engaging, and visually impactful content.",
-    image:"/Dropshipping Motion Graphics video.jpeg",
+      "A modern SaaS product animation showcasing UI/UX animation, dashboard interactions, data visualization, kinetic typography, transitions, and polished motion design. The project focuses on clean visual storytelling and engaging interface animations designed for a modern SaaS brand.",
+    image:"/Saas Animation Thubnail.png",
   },
   {
     id: 5,
-    isVideo: true,
-    title: "AI AUTOMATION EXPLAINER",
-    category: "MOTION GRAPHICS",
-    duration: "00:50",
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/17QfuBZ5sM4VO-4C9d9CEWghucR0Wx1Ts/view?usp=sharing",
+    title: "CINEMATIC SOCIAL MEDIA VIDEO EDIT",
+    category: "VIDEO EDITING",
+    duration: "00:18",
     description:
-      "Motion graphics explainer video that simplifies a complex topic in a visual way.",
-    image: "/projects/ai.jpg",
+      "A cinematic social media video edit combining talking-head footage, dynamic subtitles, creative cutout visuals, graphic overlays, smooth transitions, sound design, and cinematic color grading to create an engaging short-form video.",
+    image:"/reel 1 video thubnail.png",
   },
   {
     id: 6,
@@ -135,15 +139,45 @@ const PROJECTS = [
   {
     id: 8,
     isVideo: false,
-    driveLink: DRIVE_URL,
-    title: "SOCIAL MEDIA POST DESIGNS",
+    driveLink:"https://drive.google.com/file/d/18QX6HwKad_60638AfEXehCUO36xVZyfQ/view?usp=sharing",
+    title: "REAL ESTATE SOCIAL MEDIA POSTER",
     category: "GRAPHIC DESIGN",
     description:
-      "Creative social media designs for different brands and campaigns.",
-    image: "/projects/social.jpg",
+      "A premium real estate social media poster designed to showcase a modern luxury home with elegant typography, property imagery, and a strong call-to-action layout.",
+    image:"/Real Estate Poster.jpg",
   },
   {
     id: 9,
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/10aSJzY0SCk7vPquBAR-F7MVApfowk_cu/view?usp=sharing",
+    title: "FASHION SALE SOCIAL MEDIA POSTER",
+    category: "GRAPHIC DESIGN",
+    description:
+      "A premium fashion sale social media poster designed with an elegant editorial layout, luxury typography,warm neutral tones, and a strong promotional visual hierarchy.",
+    image: "/Fashiion Sales.jpg",
+  },
+  {
+    id: 10,
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1dxrW8UCyGWiKridcv7FhIdFJQW7uMJNn/view?usp=sharing",
+    title: "TRAVEL AGENCY PROMOTIONAL POSTER",
+    category: "GRAPHIC DESIGN",
+    description:
+      "A vibrant travel agency promotional poster designed to showcase holiday destinations, flight and travel services, special offers, and a strong booking call-to-action.",
+    image:"/ Travel Agency Promotion.jpg",
+  },
+  {
+    id: 11,
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1pbJDtxxrpQpdDj_EUZOMfrIyxBuIOk3M/view?usp=sharing",
+    title:"PARTY EVENT FLYER DESIGN POSTER",
+    category: "GRAPHIC DESIGN",
+    description:
+      "A bold and energetic event flyer designed for a New Year party, featuring vibrant typography, high-impact portrait composition, event details, special guest promotion, and a strong nightlife aesthetic.",
+    image:"/PARTY EVENT FLAYER DESIGN.jpg",
+  },
+  {
+    id: 12,
     isVideo: false,
     driveLink: DRIVE_URL,
     title: "BRAND IDENTITY – CONSULT'END",
@@ -152,9 +186,49 @@ const PROJECTS = [
       "Complete brand identity design including logo, stationery and brand guidelines.",
     image: "/projects/brand.jpg",
   },
+  {
+    id: 13,
+    isVideo: false,
+    driveLink: DRIVE_URL,
+    title: "BRAND IDENTITY – CONSULT'END",
+    category: "GRAPHIC DESIGN",
+    description:
+      "Complete brand identity design including logo, stationery and brand guidelines.",
+    image: "/projects/brand.jpg",
+  },
+  {
+    id: 14,
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1q5yRCI9Yxm_kORqglUJaj1mZ3x4Jz1zP/view?usp=sharing",
+    title: "CONSULT'END LOGO & BRAND IDENTITYDESIGN",
+    category: "BRANDING & LOGO",
+    description:
+      "A professional consultancy brand identity logo combining an upward growth symbol with elegant typography to communicate business growth, progress, trust, and strategic guidance.",
+    image:"/Consult End.jpg",
+  },
+  {
+    id: 15,
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1wfmMUvnCd4KmOprEVP9_1GX5Dh-wf2m7/view?usp=sharing",
+    title: "RUBAS LUXURY PERFUME BRAND LOGO",
+    category: "BRANDING & LOGO",
+    description:
+      "A sophisticated luxury perfume brand logo designed for RUBAS, featuring an elegant monogram with a crown-inspired symbol, refined serif typography, and the tagline 'Elegance in Every Drop' to create a premium fragrance identity.",
+    image:"/Perfume Brand Logo.jpg",
+  },
+  {
+    id: 16,
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1SkwRQNfdnfNqTPQnr8wN_AaKT6x3TbTW/view?usp=sharing",
+    title: "HERITAGE BREW COFFEE BRAND LOGO",
+    category: "BRANDING & LOGO",
+    description:
+      "A coffee brand logo designed for Heritage Brew, combining a steaming coffee cup, coffee bean, and natural leaf elements to create a warm, organic, and heritage-inspired visual identity.",
+    image:"/Heritage Brew Logo Design.jpg",
+  },
 ];
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 9;
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("ALL");
