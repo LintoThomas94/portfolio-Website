@@ -358,7 +358,7 @@ export default function Projects() {
           {visibleProjects.length > 0 ? (
             <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {visibleProjects.map((project) => {
-                const hasVideo = project.isVideo && !!project.VIDEO_ID;
+              const hasVideo = project.isVideo && !!VIDEO_ID;
                 const isPlaying = hasVideo && playingId === project.id;
 
                 return (
@@ -372,7 +372,7 @@ export default function Projects() {
                         <>
                           <iframe
                             key={project.id}
-                            src={`https://www.youtube-nocookie.com/embed/${project.VIDEO_ID}?autoplay=1&controls=0&rel=0&modestbranding=1&showinfo=0&iv_load_policy=3&playsinline=1`}
+                            src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&controls=0&rel=0&modestbranding=1&showinfo=0&iv_load_policy=3&playsinline=1`}
                             title={project.title}
                             allow="autoplay; encrypted-media; picture-in-picture"
                             className="absolute inset-0 h-full w-full"
