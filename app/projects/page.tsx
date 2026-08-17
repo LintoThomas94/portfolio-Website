@@ -108,6 +108,17 @@ const PROJECTS = [
   {
     id: 5,
     isVideo: false,
+    driveLink:"https://drive.google.com/file/d/13gDmw8PWMoWQ9C6cYIPLC-JEemuLMBqL/view?usp=sharing",
+    title: "MOTION GRAPHICS",
+    category:"MOTION GRAPHICS",
+    duration: "00:30",
+    description:
+      "A dynamic motion graphics animation combining kinetic typography, smooth transitions, visual effects, and engaging animated elements. The project focuses on creating a polished visual experience through timing, movement, and modern motion design.",
+    image:"/Motion graphics Animation id 5.png",
+  },
+  {
+    id: 6,
+    isVideo: false,
     driveLink:"https://drive.google.com/file/d/17QfuBZ5sM4VO-4C9d9CEWghucR0Wx1Ts/view?usp=sharing",
     title: "CINEMATIC SOCIAL MEDIA VIDEO EDIT",
     category: "VIDEO EDITING",
@@ -117,27 +128,28 @@ const PROJECTS = [
     image:"/reel 1 video thubnail.png",
   },
   {
-    id: 6,
-    isVideo: false,
-    driveLink: DRIVE_URL,
-    title: "TRAVEL FILM – MUNNAR",
-    category: "VIDEOGRAPHY",
-    description:
-      "A travel film capturing the beauty of Munnar – nature, people and moments.",
-    image: "/projects/munnar.jpg",
-  },
-  {
     id: 7,
-    isVideo: true,
-    title: "WATCH ADVERTISEMENT",
+    isVideo: false,
+    title: "",
     category: "VIDEO EDITING",
-    duration: "00:30",
+    duration: "00:00",
     description:
-      "Sleek and stylish ad edit with a focus on product highlights and brand value.",
+      "",
     image: "/projects/watch.jpg",
   },
   {
     id: 8,
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1m2QroOaSHXk1oh8THfegcfZ5DsQ2Icu4/view?usp=sharing",
+    title: "GRAVIX — AI WATCH ADVERTISEMENT",
+    category: "AI VIDEO",
+    duration: "01:00",
+    description:
+      "Cinematic AI-generated luxury watch advertisement for GRAVIX, combining precision watchmaking, futuristic visuals, and premium product cinematography.",
+    image: "/Gravix Watch Ad Thubnail.png",
+  },
+  {
+    id: 9,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/18QX6HwKad_60638AfEXehCUO36xVZyfQ/view?usp=sharing",
     title: "REAL ESTATE SOCIAL MEDIA POSTER",
@@ -147,7 +159,7 @@ const PROJECTS = [
     image:"/Real Estate Poster.jpg",
   },
   {
-    id: 9,
+    id: 10,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/10aSJzY0SCk7vPquBAR-F7MVApfowk_cu/view?usp=sharing",
     title: "FASHION SALE SOCIAL MEDIA POSTER",
@@ -157,7 +169,7 @@ const PROJECTS = [
     image: "/Fashiion Sales.jpg",
   },
   {
-    id: 10,
+    id: 11,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1dxrW8UCyGWiKridcv7FhIdFJQW7uMJNn/view?usp=sharing",
     title: "TRAVEL AGENCY PROMOTIONAL POSTER",
@@ -167,7 +179,7 @@ const PROJECTS = [
     image:"/ Travel Agency Promotion.jpg",
   },
   {
-    id: 11,
+    id: 12,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1pbJDtxxrpQpdDj_EUZOMfrIyxBuIOk3M/view?usp=sharing",
     title:"PARTY EVENT FLYER DESIGN POSTER",
@@ -175,16 +187,6 @@ const PROJECTS = [
     description:
       "A bold and energetic event flyer designed for a New Year party, featuring vibrant typography, high-impact portrait composition, event details, special guest promotion, and a strong nightlife aesthetic.",
     image:"/PARTY EVENT FLAYER DESIGN.jpg",
-  },
-  {
-    id: 12,
-    isVideo: false,
-    driveLink: DRIVE_URL,
-    title: "BRAND IDENTITY – CONSULT'END",
-    category: "GRAPHIC DESIGN",
-    description:
-      "Complete brand identity design including logo, stationery and brand guidelines.",
-    image: "/projects/brand.jpg",
   },
   {
     id: 13,
@@ -199,6 +201,16 @@ const PROJECTS = [
   {
     id: 14,
     isVideo: false,
+    driveLink: DRIVE_URL,
+    title: "BRAND IDENTITY – CONSULT'END",
+    category: "GRAPHIC DESIGN",
+    description:
+      "Complete brand identity design including logo, stationery and brand guidelines.",
+    image: "/projects/brand.jpg",
+  },
+  {
+    id: 15,
+    isVideo: false,
     driveLink:"https://drive.google.com/file/d/1q5yRCI9Yxm_kORqglUJaj1mZ3x4Jz1zP/view?usp=sharing",
     title: "CONSULT'END LOGO & BRAND IDENTITYDESIGN",
     category: "BRANDING & LOGO",
@@ -207,7 +219,7 @@ const PROJECTS = [
     image:"/Consult End.jpg",
   },
   {
-    id: 15,
+    id: 16,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1wfmMUvnCd4KmOprEVP9_1GX5Dh-wf2m7/view?usp=sharing",
     title: "RUBAS LUXURY PERFUME BRAND LOGO",
@@ -217,7 +229,7 @@ const PROJECTS = [
     image:"/Perfume Brand Logo.jpg",
   },
   {
-    id: 16,
+    id: 17,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1SkwRQNfdnfNqTPQnr8wN_AaKT6x3TbTW/view?usp=sharing",
     title: "HERITAGE BREW COFFEE BRAND LOGO",
@@ -228,7 +240,7 @@ const PROJECTS = [
   },
 ];
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 12;
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("ALL");
