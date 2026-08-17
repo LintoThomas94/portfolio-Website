@@ -26,8 +26,8 @@ const CONTACT_INFO = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+91 7356445585",
-    copyValue: "+917356445585",
+    value: "+91 6238727822",
+    copyValue: "+91 6238727822",
   },
   {
     icon: MapPin,
