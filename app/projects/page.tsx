@@ -24,12 +24,14 @@ const STATS = [
 
 const FILTERS = [
   "ALL",
-  "VIDEO EDITING",
+  "CONTENT CREATION",
   "MOTION GRAPHICS",
+  "VIDEO EDITING",
   "AI VIDEO",
+  "3D & PRODUCT",
   "GRAPHIC DESIGN",
   "BRANDING & LOGO",
-  "3D & PRODUCT",
+  
   // "VIDEOGRAPHY",
 ]
 
@@ -76,22 +78,22 @@ const PROJECTS = [
     id: 2,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1y1gRUeaEsp2DotmKipGW0_plYaP1eI_Y/view?usp=sharing",
-    title: "MOTION GRAPHICS REEL",
-    category:"MOTION GRAPHICS",
+    title: "SOUND DESIGNING CONTENT REEL",
+    category:"CONTENT CREATION",
     duration: "02:14",
     description:
-      "A creative showcase of motion graphics, animation, visual effects, typography, transitions, compositing, and video editing. Created using After Effects, Premiere Pro, Blender, Photoshop, Illustrator, DaVinci Resolve, and AI-powered creative tools.",
-    image:"/Motion Graphics 1 Thubnail.jpeg",
+      "A creative showcase of Content creation ,motion graphics, animation, visual effects, typography, transitions, compositing, videography and video editing. Created using After Effects, Premiere Pro, Photoshop,DaVinci Resolve, and AI-powered creative tools.",
+    image:"/Sound Design reel Thubnail.png",
   },
   {
     id: 3,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1kzqY4CtBcAzOi6-1xXGQM7QnTxtO9Era/view?usp=sharing",
-    title: "MOTION GRAPHICS REEL",
-    category:"MOTION GRAPHICS",
+    title: "DROPSHIPPING CONTENT REEL",
+    category:"CONTENT CREATION",
     duration: "01:07",
     description:
-      "A curated motion graphics reel showcasing my skills in video editing, animation, kinetic typography, visual effects, compositing, transitions, and creative storytelling. Every sequence was designed to demonstrate my approach to creating clean, engaging, and visually impactful content.",
+      "A curated Content creation reel showcasing my skills in video editing, animation, kinetic typography, visual effects, compositing, transitions, and creative storytelling. Every sequence was designed to demonstrate my approach to creating clean, engaging, and visually impactful content.",
     image:"/Dropshipping Motion Graphics video.jpeg",
   },
   {
@@ -109,7 +111,7 @@ const PROJECTS = [
     id: 5,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/13gDmw8PWMoWQ9C6cYIPLC-JEemuLMBqL/view?usp=sharing",
-    title: "MOTION GRAPHICS",
+    title: "MOTION GRAPHICS TYPOGRAPHY ANIMATION",
     category:"MOTION GRAPHICS",
     duration: "00:30",
     description:
@@ -118,6 +120,28 @@ const PROJECTS = [
   },
   {
     id: 6,
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1lMHAOkqfnsGMopUvdQ4uiWRRiry2m91b/view?usp=sharing",
+    title: "APPLE LIQUID GLASS UI ANIMATION",
+    category:"MOTION GRAPHICS",
+    duration: "00:10",
+    description:
+      "A sleek motion graphics showcase inspired by Apple’s Liquid Glass UI, featuring glassmorphism, smooth UI animations, kinetic typography, transitions, and visual effects. Crafted to deliver a modern, premium, and futuristic digital experience.",
+    image:"/Apple Liquid glass Animation thubnail.png",
+  },
+  {
+    id: 7,
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1P49GK7X9RQUOtZYxrE2ogPrJjxZrNrZk/view?usp=sharing",
+    title: "MOTION GRAPHICS PRODUCT ANIMATION",
+    category:"MOTION GRAPHICS",
+    duration: "00:30",
+    description:
+      "A creative product animation showcasing motion graphics, 2D-style product presentation, typography, transitions, and visual effects. The video features multiple tech products including headphones, a smartwatch, and wireless earbuds, presented with dynamic compositions, bold colors, and smooth animation.Created to demonstrate product-focused visual storytelling, animation, compositing, timing, and professional editing using creative production tools.",
+    image:"/Product animation.png",
+  },
+  {
+    id: 8,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/17QfuBZ5sM4VO-4C9d9CEWghucR0Wx1Ts/view?usp=sharing",
     title: "CINEMATIC SOCIAL MEDIA VIDEO EDIT",
@@ -128,17 +152,29 @@ const PROJECTS = [
     image:"/reel 1 video thubnail.png",
   },
   {
-    id: 7,
+    id: 9,
     isVideo: false,
-    title: "",
+    driveLink:"https://drive.google.com/file/d/1OJ9MjzozKp3zGaBeefn3Nhw-rsvMupc6/view?usp=sharing",
+    title: "CAR SPEED RAMP EDIT",
+    category: "VIDEO EDITING",
+    duration: "00:16",
+    description:
+      "A dynamic car edit showcasing smooth speed ramping, cinematic transitions, motion effects, and rhythmic editing to create a fast-paced automotive visual.",
+    image:"/CAR Speed Ramp Thubnail.png",
+  },
+  {
+    id: 10,
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1KQ4Ebijwg_vsAmJ6ck8AnHFEDJcCLxiP/view?usp=sharing",
+    title: "RELIANCE RETAIL INFOGRAPHIC ANIMATION EDIT",
     category: "VIDEO EDITING",
     duration: "00:00",
     description:
-      "",
-    image: "/projects/watch.jpg",
+      "A cinematic edit showcasing Reliance Retail through dynamic visuals, smooth transitions, impactful pacing, cinematic color grading, and engaging storytelling.",
+    image:"/RELIANCE RETAIL INFOGRAPHIC ANIMATION EDIT.png",
   },
   {
-    id: 8,
+    id: 11,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1m2QroOaSHXk1oh8THfegcfZ5DsQ2Icu4/view?usp=sharing",
     title: "GRAVIX — AI WATCH ADVERTISEMENT",
@@ -149,7 +185,18 @@ const PROJECTS = [
     image: "/Gravix Watch Ad Thubnail.png",
   },
   {
-    id: 9,
+    id: 12,
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/15hiEyoSe99ORluVSsEnQxste7ny95fPF/view?usp=sharing",
+    title: "CAFFÈ ELAN — AI COFFEE BRAND ADVERTISEMENT",
+    category: "AI VIDEO",
+    duration: "01:00",
+    description:
+      "A cinematic AI-generated coffee brand advertisement for Caffè ELAN, showcasing premium coffee preparation, rich espresso visuals, product storytelling, and a sophisticated luxury aesthetic.",
+    image:"/Caffe Elan Thubnail.png",
+  },
+  {
+    id: 13,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/18QX6HwKad_60638AfEXehCUO36xVZyfQ/view?usp=sharing",
     title: "REAL ESTATE SOCIAL MEDIA POSTER",
@@ -159,7 +206,7 @@ const PROJECTS = [
     image:"/Real Estate Poster.jpg",
   },
   {
-    id: 10,
+    id: 14,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/10aSJzY0SCk7vPquBAR-F7MVApfowk_cu/view?usp=sharing",
     title: "FASHION SALE SOCIAL MEDIA POSTER",
@@ -169,7 +216,7 @@ const PROJECTS = [
     image: "/Fashiion Sales.jpg",
   },
   {
-    id: 11,
+    id: 15,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1dxrW8UCyGWiKridcv7FhIdFJQW7uMJNn/view?usp=sharing",
     title: "TRAVEL AGENCY PROMOTIONAL POSTER",
@@ -179,7 +226,7 @@ const PROJECTS = [
     image:"/ Travel Agency Promotion.jpg",
   },
   {
-    id: 12,
+    id: 16,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1pbJDtxxrpQpdDj_EUZOMfrIyxBuIOk3M/view?usp=sharing",
     title:"PARTY EVENT FLYER DESIGN POSTER",
@@ -189,27 +236,27 @@ const PROJECTS = [
     image:"/PARTY EVENT FLAYER DESIGN.jpg",
   },
   {
-    id: 13,
+    id: 17,
     isVideo: false,
-    driveLink: DRIVE_URL,
-    title: "BRAND IDENTITY – CONSULT'END",
+    driveLink:"https://drive.google.com/file/d/1aVzhuWSJSWIwKJMbeukqPQayDNh_t75O/view?usp=sharing",
+    title: "FITNESS GYM PROMOTIONAL POSTER DESIGN",
     category: "GRAPHIC DESIGN",
     description:
-      "Complete brand identity design including logo, stationery and brand guidelines.",
-    image: "/projects/brand.jpg",
+      "A bold and high-impact fitness gym promotional poster designed with a strong red, black, and white visual style, featuring fitness motivation, membership offers, training benefits, and a clear call to action.",
+    image: "/Gym postor thubnail.png",
   },
   {
-    id: 14,
+    id: 18,
     isVideo: false,
-    driveLink: DRIVE_URL,
-    title: "BRAND IDENTITY – CONSULT'END",
+    driveLink:"https://drive.google.com/file/d/18vJN1EWrEN2vY35cfHGGnaqxvV-2pnZt/view?usp=sharing",
+    title: "",
     category: "GRAPHIC DESIGN",
     description:
-      "Complete brand identity design including logo, stationery and brand guidelines.",
-    image: "/projects/brand.jpg",
+      "A vibrant restaurant promotional poster designed to showcase authentic kerala flavors, featuring food photography, special offers, weekend combo promotion, and a strong order now call to action.",
+    image:"/SPICE GARDEN RESTAURANT PROMOTIONAL POSTER.png",
   },
   {
-    id: 15,
+    id: 19,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1q5yRCI9Yxm_kORqglUJaj1mZ3x4Jz1zP/view?usp=sharing",
     title: "CONSULT'END LOGO & BRAND IDENTITYDESIGN",
@@ -219,7 +266,7 @@ const PROJECTS = [
     image:"/Consult End.jpg",
   },
   {
-    id: 16,
+    id: 20,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1wfmMUvnCd4KmOprEVP9_1GX5Dh-wf2m7/view?usp=sharing",
     title: "RUBAS LUXURY PERFUME BRAND LOGO",
@@ -229,7 +276,7 @@ const PROJECTS = [
     image:"/Perfume Brand Logo.jpg",
   },
   {
-    id: 17,
+    id: 21,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1SkwRQNfdnfNqTPQnr8wN_AaKT6x3TbTW/view?usp=sharing",
     title: "HERITAGE BREW COFFEE BRAND LOGO",
