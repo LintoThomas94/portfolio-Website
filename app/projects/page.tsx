@@ -176,6 +176,17 @@ const PROJECTS = [
   {
     id: 11,
     isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1JWtrrN04oimQ3rT1kt4KIHp8mHzDipR_/view?usp=sharing",
+    title: "MARCO TEASER-EDITED VERSION",
+    category: "VIDEO EDITING",
+    duration: "01:00",
+    description:
+      "A cinematic teaser edit created with impactful visuals, dramatic pacing, and engaging storytelling.",
+    image:"/Marco teaser Thubnail.png",
+  },
+  {
+    id: 13,
+    isVideo: false,
     driveLink:"https://drive.google.com/file/d/1m2QroOaSHXk1oh8THfegcfZ5DsQ2Icu4/view?usp=sharing",
     title: "GRAVIX — AI WATCH ADVERTISEMENT",
     category: "AI VIDEO",
@@ -185,7 +196,7 @@ const PROJECTS = [
     image: "/Gravix Watch Ad Thubnail.png",
   },
   {
-    id: 12,
+    id: 14,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/15hiEyoSe99ORluVSsEnQxste7ny95fPF/view?usp=sharing",
     title: "CAFFÈ ELAN — AI COFFEE BRAND ADVERTISEMENT",
@@ -196,47 +207,58 @@ const PROJECTS = [
     image:"/Caffe Elan Thubnail.png",
   },
   {
-    id: 13,
+    id: 15,
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1IECWtXmkkYlljyZXY117UCHvwI4AsNdR/view?usp=sharing",
+    title: "ICE AGE - 3D TITLE ANIMATION",
+    category: "3D & PRODUCT",
+    duration: "00:13",
+    description:
+      "A cinematic 3D title animation inspired by the icy world of Ice Age, featuring realistic 3D typography, snow particles, environmental lighting, and a detailed frozen landscape.",
+    image:"/Ice age 3d Blender.png",
+  },
+  {
+    id: 16,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/18QX6HwKad_60638AfEXehCUO36xVZyfQ/view?usp=sharing",
     title: "REAL ESTATE SOCIAL MEDIA POSTER",
     category: "GRAPHIC DESIGN",
     description:
       "A premium real estate social media poster designed to showcase a modern luxury home with elegant typography, property imagery, and a strong call-to-action layout.",
-    image:"/Real Estate Poster.jpg",
+    image:"/Real estate Postor Thubnail.png",
   },
   {
-    id: 14,
+    id: 17,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/10aSJzY0SCk7vPquBAR-F7MVApfowk_cu/view?usp=sharing",
     title: "FASHION SALE SOCIAL MEDIA POSTER",
     category: "GRAPHIC DESIGN",
     description:
       "A premium fashion sale social media poster designed with an elegant editorial layout, luxury typography,warm neutral tones, and a strong promotional visual hierarchy.",
-    image: "/Fashiion Sales.jpg",
+    image: "/fashion Sales Thubnail.png",
   },
   {
-    id: 15,
+    id: 18,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1dxrW8UCyGWiKridcv7FhIdFJQW7uMJNn/view?usp=sharing",
     title: "TRAVEL AGENCY PROMOTIONAL POSTER",
     category: "GRAPHIC DESIGN",
     description:
       "A vibrant travel agency promotional poster designed to showcase holiday destinations, flight and travel services, special offers, and a strong booking call-to-action.",
-    image:"/ Travel Agency Promotion.jpg",
+    image:"/Travel agency thubnail.png",
   },
   {
-    id: 16,
+    id: 19,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1pbJDtxxrpQpdDj_EUZOMfrIyxBuIOk3M/view?usp=sharing",
     title:"PARTY EVENT FLYER DESIGN POSTER",
     category: "GRAPHIC DESIGN",
     description:
       "A bold and energetic event flyer designed for a New Year party, featuring vibrant typography, high-impact portrait composition, event details, special guest promotion, and a strong nightlife aesthetic.",
-    image:"/PARTY EVENT FLAYER DESIGN.jpg",
+    image:"/Party Event thubnail.png",
   },
   {
-    id: 17,
+    id: 20,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1aVzhuWSJSWIwKJMbeukqPQayDNh_t75O/view?usp=sharing",
     title: "FITNESS GYM PROMOTIONAL POSTER DESIGN",
@@ -246,7 +268,7 @@ const PROJECTS = [
     image: "/Gym postor thubnail.png",
   },
   {
-    id: 18,
+    id: 21,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/18vJN1EWrEN2vY35cfHGGnaqxvV-2pnZt/view?usp=sharing",
     title: "",
@@ -256,17 +278,17 @@ const PROJECTS = [
     image:"/SPICE GARDEN RESTAURANT PROMOTIONAL POSTER.png",
   },
   {
-    id: 19,
+    id: 22,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1q5yRCI9Yxm_kORqglUJaj1mZ3x4Jz1zP/view?usp=sharing",
     title: "CONSULT'END LOGO & BRAND IDENTITYDESIGN",
     category: "BRANDING & LOGO",
     description:
       "A professional consultancy brand identity logo combining an upward growth symbol with elegant typography to communicate business growth, progress, trust, and strategic guidance.",
-    image:"/Consult End.jpg",
+    image:"/ConsultEnd .png",
   },
   {
-    id: 20,
+    id: 23,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1wfmMUvnCd4KmOprEVP9_1GX5Dh-wf2m7/view?usp=sharing",
     title: "RUBAS LUXURY PERFUME BRAND LOGO",
@@ -276,18 +298,18 @@ const PROJECTS = [
     image:"/Perfume Brand Logo.jpg",
   },
   {
-    id: 21,
+    id: 24,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1SkwRQNfdnfNqTPQnr8wN_AaKT6x3TbTW/view?usp=sharing",
     title: "HERITAGE BREW COFFEE BRAND LOGO",
     category: "BRANDING & LOGO",
     description:
       "A coffee brand logo designed for Heritage Brew, combining a steaming coffee cup, coffee bean, and natural leaf elements to create a warm, organic, and heritage-inspired visual identity.",
-    image:"/Heritage Brew Logo Design.jpg",
+    image:"/Heritage Brew.png",
   },
 ];
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 15;
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("ALL");
