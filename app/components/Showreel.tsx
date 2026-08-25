@@ -5,7 +5,7 @@ import { Play } from "lucide-react";
 const TAGS_ROW_1 = ["COMMERCIAL", "REAL ESTATE", "FASHION"];
 const TAGS_ROW_2 = ["CORPORATE", "REELS", "MOTION GRAPHICS"];
 
-const YOUTUBE_VIDEO_ID = "yXM9-S4pS6M";
+const YOUTUBE_VIDEO_ID = "";
 
 export default function Showreel() {
   const youtubeEmbedUrl =
