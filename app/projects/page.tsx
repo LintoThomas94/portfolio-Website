@@ -77,6 +77,28 @@ const PROJECTS = [
   {
     id: 2,
     isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1P8eFDR74rQg4ieJ3iWRK4rm0MmS5Z-Sa/view?usp=sharing",
+    title: "CONTENT REEL",
+    category:"CONTENT CREATION",
+    duration: "",
+    description:
+      " ",
+    image:"",
+  },
+  {
+    id: 3,
+    isVideo: false,
+    driveLink:"https://drive.google.com/file/d/1GI_krSq5WtEcBCwQrZy9EeYsiDNtoGxS/view?usp=share_link",
+    title: "LONG FORM CONTENT VIDEOS",
+    category:"CONTENT CREATION",
+    duration: "",
+    description:
+      " ",
+    image:"",
+  },
+  {
+    id: 4,
+    isVideo: false,
     driveLink:"https://drive.google.com/file/d/1y1gRUeaEsp2DotmKipGW0_plYaP1eI_Y/view?usp=sharing",
     title: "SOUND DESIGNING CONTENT REEL",
     category:"CONTENT CREATION",
@@ -86,7 +108,7 @@ const PROJECTS = [
     image:"/Sound Design reel Thubnail.png",
   },
   {
-    id: 3,
+    id: 5,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1kzqY4CtBcAzOi6-1xXGQM7QnTxtO9Era/view?usp=sharing",
     title: "DROPSHIPPING CONTENT REEL",
@@ -97,7 +119,7 @@ const PROJECTS = [
     image:"/Dropshipping Motion Graphics video.jpeg",
   },
   {
-    id: 4,
+    id: 6,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1XuaT47hYKAIXw5YKXA7DM60UbKlLFADO/view?usp=sharing",
     title: "SAAS ANIMATION",
@@ -108,7 +130,7 @@ const PROJECTS = [
     image:"/Saas Animation Thubnail.png",
   },
   {
-    id: 5,
+    id: 7,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/13gDmw8PWMoWQ9C6cYIPLC-JEemuLMBqL/view?usp=sharing",
     title: "MOTION GRAPHICS TYPOGRAPHY ANIMATION",
@@ -119,7 +141,7 @@ const PROJECTS = [
     image:"/Motion graphics Animation id 5.png",
   },
   {
-    id: 6,
+    id: 8,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1lMHAOkqfnsGMopUvdQ4uiWRRiry2m91b/view?usp=sharing",
     title: "APPLE LIQUID GLASS UI ANIMATION",
@@ -130,7 +152,7 @@ const PROJECTS = [
     image:"/Apple Liquid glass Animation thubnail.png",
   },
   {
-    id: 7,
+    id: 9,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1P49GK7X9RQUOtZYxrE2ogPrJjxZrNrZk/view?usp=sharing",
     title: "MOTION GRAPHICS PRODUCT ANIMATION",
@@ -141,7 +163,7 @@ const PROJECTS = [
     image:"/Product animation.png",
   },
   {
-    id: 8,
+    id: 10,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/17QfuBZ5sM4VO-4C9d9CEWghucR0Wx1Ts/view?usp=sharing",
     title: "CINEMATIC SOCIAL MEDIA VIDEO EDIT",
@@ -152,7 +174,7 @@ const PROJECTS = [
     image:"/reel 1 video thubnail.png",
   },
   {
-    id: 9,
+    id: 11,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1OJ9MjzozKp3zGaBeefn3Nhw-rsvMupc6/view?usp=sharing",
     title: "CAR SPEED RAMP EDIT",
@@ -163,7 +185,7 @@ const PROJECTS = [
     image:"/CAR Speed Ramp Thubnail.png",
   },
   {
-    id: 10,
+    id: 12,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1KQ4Ebijwg_vsAmJ6ck8AnHFEDJcCLxiP/view?usp=sharing",
     title: "RELIANCE RETAIL INFOGRAPHIC ANIMATION EDIT",
@@ -174,7 +196,7 @@ const PROJECTS = [
     image:"/RELIANCE RETAIL INFOGRAPHIC ANIMATION EDIT.png",
   },
   {
-    id: 11,
+    id: 13,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1JWtrrN04oimQ3rT1kt4KIHp8mHzDipR_/view?usp=sharing",
     title: "MARCO TEASER-EDITED VERSION",
@@ -185,7 +207,7 @@ const PROJECTS = [
     image:"/Marco teaser Thubnail.png",
   },
   {
-    id: 13,
+    id: 14,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1m2QroOaSHXk1oh8THfegcfZ5DsQ2Icu4/view?usp=sharing",
     title: "GRAVIX — AI WATCH ADVERTISEMENT",
@@ -196,7 +218,7 @@ const PROJECTS = [
     image: "/Gravix Watch Ad Thubnail.png",
   },
   {
-    id: 14,
+    id: 15,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/15hiEyoSe99ORluVSsEnQxste7ny95fPF/view?usp=sharing",
     title: "CAFFÈ ELAN — AI COFFEE BRAND ADVERTISEMENT",
@@ -207,7 +229,7 @@ const PROJECTS = [
     image:"/Caffe Elan Thubnail.png",
   },
   {
-    id: 15,
+    id: 16,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1IECWtXmkkYlljyZXY117UCHvwI4AsNdR/view?usp=sharing",
     title: "ICE AGE - 3D TITLE ANIMATION",
@@ -218,7 +240,7 @@ const PROJECTS = [
     image:"/Ice age 3d Blender.png",
   },
   {
-    id: 16,
+    id: 17,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/18QX6HwKad_60638AfEXehCUO36xVZyfQ/view?usp=sharing",
     title: "REAL ESTATE SOCIAL MEDIA POSTER",
@@ -228,7 +250,7 @@ const PROJECTS = [
     image:"/Real estate Postor Thubnail.png",
   },
   {
-    id: 17,
+    id: 18,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/10aSJzY0SCk7vPquBAR-F7MVApfowk_cu/view?usp=sharing",
     title: "FASHION SALE SOCIAL MEDIA POSTER",
@@ -238,7 +260,7 @@ const PROJECTS = [
     image: "/fashion Sales Thubnail.png",
   },
   {
-    id: 18,
+    id: 19,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1dxrW8UCyGWiKridcv7FhIdFJQW7uMJNn/view?usp=sharing",
     title: "TRAVEL AGENCY PROMOTIONAL POSTER",
@@ -248,7 +270,7 @@ const PROJECTS = [
     image:"/Travel agency thubnail.png",
   },
   {
-    id: 19,
+    id: 20,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1pbJDtxxrpQpdDj_EUZOMfrIyxBuIOk3M/view?usp=sharing",
     title:"PARTY EVENT FLYER DESIGN POSTER",
@@ -258,7 +280,7 @@ const PROJECTS = [
     image:"/Party Event thubnail.png",
   },
   {
-    id: 20,
+    id: 21,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1aVzhuWSJSWIwKJMbeukqPQayDNh_t75O/view?usp=sharing",
     title: "FITNESS GYM PROMOTIONAL POSTER DESIGN",
@@ -268,7 +290,7 @@ const PROJECTS = [
     image: "/Gym postor thubnail.png",
   },
   {
-    id: 21,
+    id: 22,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/18vJN1EWrEN2vY35cfHGGnaqxvV-2pnZt/view?usp=sharing",
     title: "",
@@ -278,7 +300,7 @@ const PROJECTS = [
     image:"/SPICE GARDEN RESTAURANT PROMOTIONAL POSTER.png",
   },
   {
-    id: 22,
+    id: 23,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1q5yRCI9Yxm_kORqglUJaj1mZ3x4Jz1zP/view?usp=sharing",
     title: "CONSULT'END LOGO & BRAND IDENTITYDESIGN",
@@ -288,7 +310,7 @@ const PROJECTS = [
     image:"/ConsultEnd .png",
   },
   {
-    id: 23,
+    id: 24,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1wfmMUvnCd4KmOprEVP9_1GX5Dh-wf2m7/view?usp=sharing",
     title: "RUBAS LUXURY PERFUME BRAND LOGO",
@@ -298,7 +320,7 @@ const PROJECTS = [
     image:"/Perfume Brand Logo.jpg",
   },
   {
-    id: 24,
+    id: 25,
     isVideo: false,
     driveLink:"https://drive.google.com/file/d/1SkwRQNfdnfNqTPQnr8wN_AaKT6x3TbTW/view?usp=sharing",
     title: "HERITAGE BREW COFFEE BRAND LOGO",
