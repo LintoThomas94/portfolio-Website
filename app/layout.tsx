@@ -29,8 +29,8 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <AppProvider>
-        <body className="min-h-full flex flex-col bg-black text-white">
+      <body className="min-h-full flex flex-col bg-black text-white">
+        <AppProvider>
           <div className="grain" />
 
           <Nav />
@@ -38,8 +38,8 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
 
           <Footer />
-        </body>
-      </AppProvider>
+        </AppProvider>
+      </body>
     </html>
   );
 }

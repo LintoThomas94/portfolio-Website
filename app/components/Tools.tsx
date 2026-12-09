@@ -7,11 +7,9 @@ const TOOLS = [
   { label: "DaVinci Resolve", icon: "/icons/tools/davinci.svg" },
   { label: "Runway ML", icon: "/icons/tools/runway.svg" },
   { label: "Canva", icon: "/icons/tools/canva.svg" },
-  { label: "Pika Labs", icon: "/icons/tools/pika.svg" },
+  { label: "Cloud AI", icon: "/icons/tools/claude-ai.svg" },
   { label: "ElevenLabs", icon: "/icons/tools/elevenlabs.svg" },
-  { label: "Descript", icon: "/icons/tools/descript.svg" },
   { label: "Veo 3", icon: "/icons/tools/veo.svg" },
-  { label: "Swishy", icon: "/icons/tools/swishy.svg" },
   { label: "Adobe Firefly", icon: "/icons/tools/firefly.svg" },
 ];
 

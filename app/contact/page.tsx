@@ -16,6 +16,64 @@ import {
   Calendar,
 } from "lucide-react";
 
+function InstagramIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5.5" ry="5.5" />
+      <circle cx="12" cy="12" r="4.5" />
+      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function LinkedInIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  );
+}
+
+function BehanceIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14h-8.027c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988h-6.466v-14.967h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zm-3.466-8.988h3.584c2.508 0 2.906-3-.312-3h-3.272v3zm3.391 3h-3.391v3.016h3.341c3.055 0 2.868-3.016.05-3.016z" />
+    </svg>
+  );
+}
+
+function YouTubeIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  );
+}
+
 const CONTACT_INFO = [
   {
     icon: Mail,
@@ -49,6 +107,41 @@ const WHY_WORK = [
   "On-Time Delivery",
   "Clear Communication",
   "Client Satisfaction is My Priority",
+];
+
+const SOCIAL_LINKS = [
+  {
+    key: "instagram",
+    name: "Instagram",
+    href: "https://www.instagram.com/cutby_lin?igsh=ZTUyY3hlanJqeW5v",
+    renderIcon: () => <InstagramIcon className="h-4 w-4" />,
+    cardHover: "hover:border-[#E4405F]/50 hover:text-white",
+    iconHover: "group-hover:text-[#E4405F]",
+  },
+  {
+    key: "linkedin",
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/linto-thomas3180/",
+    renderIcon: () => <LinkedInIcon className="h-4 w-4" />,
+    cardHover: "hover:border-[#0A66C2]/50 hover:text-white",
+    iconHover: "group-hover:text-[#0A66C2]",
+  },
+  {
+    key: "behance",
+    name: "Behance",
+    href: "https://www.behance.net/lintothomas8",
+    renderIcon: () => <BehanceIcon className="h-4 w-4" />,
+    cardHover: "hover:border-[#1769FF]/50 hover:text-white",
+    iconHover: "group-hover:text-[#1769FF]",
+  },
+  {
+    key: "youtube",
+    name: "YouTube",
+    href: "https://www.youtube.com/@UnshieldWithCutByLin",
+    renderIcon: () => <YouTubeIcon className="h-4 w-4" />,
+    cardHover: "hover:border-[#FF0000]/50 hover:text-white",
+    iconHover: "group-hover:text-[#FF0000]",
+  },
 ];
 
 export default function Contact() {
@@ -146,27 +239,31 @@ export default function Contact() {
             </p>
           </div>
 
-          <div className="relative">
-            <div className="pointer-events-none absolute -inset-12 -z-10">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(232,34,44,0.25),transparent_68%)]" />
+          <div className="group relative mx-auto w-full max-w-md sm:max-w-lg lg:ml-auto lg:max-w-[520px]">
+            <div className="pointer-events-none absolute -inset-8 -z-10 opacity-75 transition-opacity duration-700 group-hover:opacity-100 sm:-inset-12">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(232,34,44,0.24),transparent_68%)]" />
             </div>
 
-            <div className="relative aspect-[3/4] w-full overflow-hidden sm:aspect-[4/5] lg:aspect-[3/4]">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#060505] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.9),0_0_45px_-12px_rgba(232,34,44,0.22)] ring-1 ring-inset ring-white/10 transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:border-red/30 group-hover:shadow-[0_30px_75px_-15px_rgba(0,0,0,0.95),0_0_60px_-10px_rgba(232,34,44,0.32)]">
               <Image
                 src="/linto-steps.jpeg"
                 alt="Linto Thomas"
                 fill
                 priority
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover object-[center_top]"
+                sizes="(min-width: 1024px) 520px, (min-width: 640px) 512px, 100vw"
+                className="object-cover object-[center_15%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#060505]/70 via-transparent to-[rgba(232,34,44,0.12)] transition-opacity duration-500 group-hover:opacity-80" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060505] via-[#060505]/25 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#060505]/60 via-transparent to-transparent" />
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(ellipse 95% 90% at 50% 40%, transparent 48%, rgba(6,5,5,0.6) 100%)",
+                    "radial-gradient(ellipse 85% 85% at 52% 38%, transparent 44%, rgba(6,5,5,0.82) 100%)",
                 }}
               />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent opacity-50 transition-opacity duration-500 group-hover:opacity-90" />
             </div>
           </div>
         </div>
@@ -364,37 +461,22 @@ export default function Contact() {
                 Let&apos;s connect and stay updated with my latest work.
               </p>
 
-              <div className="flex gap-3">
-                {[
-                  {
-                    key: "IG",
-                    label: "IG",
-                    link: "https://www.instagram.com/cutby_lin?igsh=ZTUyY3hlanJqeW5v",
-                  },
-                  {
-                    key: "Be",
-                    label: "Be",
-                    link: "https://www.behance.net/lintothomas8", // add your Behance link here
-                  },
-                  {
-                    key: "YT",
-                    label: "YT",
-                    link: "https://www.youtube.com/@CutBy_Lin",
-                  },
-                  {
-                    key: "in",
-                    label: "in",
-                    link: "https://www.linkedin.com/in/linto-thomas3180/", // add your LinkedIn link here
-                  },
-                ].map((s) => (
+              <div className="flex flex-wrap gap-3">
+                {SOCIAL_LINKS.map((social) => (
                   <a
-                    key={s.key}
-                    href={s.link}
+                    key={social.key}
+                    href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 font-body text-xs font-semibold text-white/70 transition-colors hover:border-red/50 hover:text-red"
+                    aria-label={social.name}
+                    className={`group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-black/40 px-4 py-2.5 font-body text-xs font-medium text-white/75 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/[0.05] ${social.cardHover}`}
                   >
-                    {s.label}
+                    <span
+                      className={`transition-transform duration-300 group-hover:scale-110 ${social.iconHover}`}
+                    >
+                      {social.renderIcon()}
+                    </span>
+                    <span>{social.name}</span>
                   </a>
                 ))}
               </div>

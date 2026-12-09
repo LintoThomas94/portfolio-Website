@@ -47,8 +47,9 @@ ${message}
     });
 
     return NextResponse.json({ success: true });
-  } catch (error:any) {
-    console.error("Email error:", error.message || error);
+  } catch (error: unknown) {
+    const errMsg = error instanceof Error ? error.message : String(error);
+    console.error("Email error:", errMsg);
     return NextResponse.json(
       { error: "Failed to send message" },
       { status: 500 },

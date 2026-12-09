@@ -4,7 +4,7 @@ import {
   Cpu,
   PenTool,
   Smartphone,
-  Megaphone,
+  CameraIcon,
 } from "lucide-react";
 
 const SERVICES = [
@@ -29,14 +29,14 @@ const SERVICES = [
     desc: "Creating visual identities that build strong brands.",
   },
   {
+    icon: CameraIcon,
+    title: "VIDEO GRAPHY and PHOTOGRAPHY",
+    desc: "Capturing stunning visuals that tell compelling stories.",
+  },
+  {
     icon: Smartphone,
     title: "CONTENT CREATION",
     desc: "Engaging content for social media that gets results.",
-  },
-  {
-    icon: Megaphone,
-    title: "ADS & COMMERCIALS",
-    desc: "High-converting ads that drive brands forward.",
   },
 ];
 

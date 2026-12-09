@@ -157,7 +157,7 @@ export default function About() {
               </div>
 
               <a
-                href="/Linto_Thomas_Video Editor_Resume_.pdf"
+                href="/Linto_Thomas_Video_Editor_Resume.pdf"
                 download
                 className="mt-6 inline-flex items-center gap-2 border border-gold/60 bg-black/30 px-5 py-2.5 font-body text-xs font-semibold tracking-wide text-gold backdrop-blur-sm transition-all hover:border-gold hover:bg-gold hover:text-black sm:mt-8 sm:px-6 sm:py-3.5 sm:text-sm"
               >

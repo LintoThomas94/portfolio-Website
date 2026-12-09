@@ -1,19 +1,4 @@
-import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
-
-const QUICK_LINKS = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#contact", label: "Contact" },
-];
-
-const SERVICES = [
-  "Video Editing",
-  "Motion Graphics",
-  "AI Video Editing",
-  "Graphic Design",
-  "Content Creation",
-];
+import { ArrowRight } from "lucide-react";
 
 export default function Footer() {
   return (
